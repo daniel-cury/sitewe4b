@@ -3,10 +3,10 @@
 Site em HTML, CSS e JavaScript puros. Não precisa instalar nem compilar nada.
 
 - **Ver no computador:** nesta pasta, rode `python3 -m http.server 8080` e abra http://localhost:8080
-- **Mudar projetos:** edite só `js/projetos.js`
-- **Mudar textos:** `index.html` e `projetos.html`
+- **Mudar textos:** `index.html`
 - **Mudar cores:** primeiras linhas de `css/site.css`
-- **Mudar o telefone do formulário:** `TEL` em `js/site.js` (o telefone visível fica em `index.html`)
+- **Ativar o formulário de contato:** em https://web3forms.com, crie uma chave com o e-mail que vai receber as mensagens e cole em `CHAVE`, no início de `js/site.js`. O endereço não aparece no site. Sem a chave, o formulário mostra um aviso de erro
+- **Mudar o telefone:** aparece em `index.html` e no aviso de erro do formulário, em `js/site.js`
 - **Logos originais:** em `img/`. O site usa uma versão em vetor, dentro dos HTML
 
-Antes de publicar em we4b.com.br, apague a linha `noindex` de `index.html` e `projetos.html`. Ela impede o Google de listar esta versão de teste.
+Antes de publicar em we4b.com.br, apague a linha `noindex` de `index.html`. Ela impede o Google de listar esta versão de teste.
