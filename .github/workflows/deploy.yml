@@ -22,7 +22,7 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps # se der erro de TLS/SSL, troque por: ftp
+          protocol: ftp # o FTP da Locaweb não aceita FTPS (erro 500 AUTH)
           server-dir: public_html/
           exclude: |
             **/.git*
