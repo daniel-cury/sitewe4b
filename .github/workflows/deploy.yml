@@ -1,0 +1,33 @@
+# Envia o site para a Locaweb por FTP a cada git push na branch main.
+# Os dados de acesso ficam nos Secrets do repositório no GitHub:
+#   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+
+name: Publicar na Locaweb
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # permite rodar manualmente pela aba Actions
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Enviar por FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps # se der erro de TLS/SSL, troque por: ftp
+          server-dir: public_html/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            .nojekyll
+            *.pdf
+            LEIA-ME.md
